@@ -1,0 +1,75 @@
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local Workspace = game:GetService("Workspace")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local Config = {
+	menuOpen = true,
+	showHitbox = true,
+	hitboxScale = 1.0,
+	espEnabled = true,
+	runSpeed = 16,
+}
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "DevDebugGui"
+gui.ResetOnSpawn = false
+gui.Parent = playerGui
+
+local toggleBtn = Instance.new("TextButton")
+toggleBtn.Size = UDim2.fromOffset(120, 34)
+toggleBtn.Position = UDim2.new(1, -138, 0, 18)
+toggleBtn.Text = "Debug Menu"
+toggleBtn.BackgroundColor3 = Color3.fromRGB(43, 108, 176)
+toggleBtn.TextColor3 = Color3.new(1, 1, 1)
+toggleBtn.Font = Enum.Font.GothamBold
+toggleBtn.TextSize = 13
+toggleBtn.Parent = gui
+Instance.new("UICorner", toggleBtn).CornerRadius = UDim.new(0, 17)
+
+local panel = Instance.new("Frame")
+panel.Size = UDim2.fromOffset(270, 260)
+panel.Position = UDim2.new(1, -288, 0, 62)
+panel.BackgroundColor3 = Color3.fromRGB(20, 22, 34)
+panel.BorderSizePixel = 0
+panel.Parent = gui
+Instance.new("UICorner", panel).CornerRadius = UDim.new(0, 10)
+
+local listLayout = Instance.new("UIListLayout")
+listLayout.Padding = UDim.new(0, 8)
+listLayout.Parent = panel
+
+local padding = Instance.new("UIPadding")
+padding.PaddingTop = UDim.new(0, 12)
+padding.PaddingLeft = UDim.new(0, 12)
+padding.PaddingRight = UDim.new(0, 12)
+padding.Parent = panel
+
+local function makeToggle(text, default, onChange)
+	local btn = Instance.new("TextButton")
+	btn.Size = UDim2.new(1, 0, 0, 34)
+	btn.Font = Enum.Font.GothamBold
+	btn.TextSize = 12
+	btn.TextColor3 = Color3.new(1, 1, 1)
+	btn.Parent = panel
+	Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 6)
+
+	local state = default
+	local function refresh()
+		btn.Text = text .. ": " .. (state and "ON" or "OFF")
+		btn.BackgroundColor3 = state and Color3.fromRGB(56, 161, 105) or Color3.fromRGB(74, 85, 104)
+	end
+	refresh()
+
+	btn.MouseButton1Click:Connect(function()
+		state = not state
+		refresh()
+		onChange(state)
+	end)
+end
+
+local function makeSpeedBox()
+	local box = Instance.
